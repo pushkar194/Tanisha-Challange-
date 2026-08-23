@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanisha — The Challenge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#fff4f6;color:#4b2630}
+.wrap{max-width:720px;margin:auto;padding:24px 16px 50px}
+.card{background:#fffdfb;border-radius:28px;padding:28px 22px;margin:18px 0;box-shadow:0 10px 30px #6d33431c;border:1px solid #f2d9df}
+.hero{text-align:center;padding:42px 20px;background:linear-gradient(145deg,#ffe4ea,#fff8ef)}
+h1{font-size:42px;line-height:1.05;margin:12px 0}h2{font-size:28px;margin:8px 0 16px}
+p{font-family:Arial,sans-serif;line-height:1.65;font-size:16px}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#a64b63}
+button{border:0;border-radius:999px;padding:14px 22px;margin:6px;font-weight:700;font-size:15px;cursor:pointer;background:#d95d7a;color:white}
+button.alt{background:#fff0f3;color:#9d3e58;border:1px solid #e6a9b8}
+img{width:100%;max-height:430px;object-fit:cover;border-radius:22px;display:block;margin:16px 0}
+.note{padding:18px;border-radius:20px;background:#fff0f3;margin:12px 0;font-style:italic}
+.hidden{display:none}.center{text-align:center}.tiny{font-size:12px;color:#9a6974;font-family:Arial,sans-serif}
+#result{font-size:24px;font-weight:bold;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="card hero">
+<div class="kicker">A challenge for Tanisha</div>
+<h1>You said<br>“Impress me.” 😏</h1>
+<p>So… I took the challenge seriously.</p>
+<button onclick="document.getElementById('start').scrollIntoView({behavior:'smooth'})">Accept the challenge →</button>
+</section>
+
+<section id="start" class="card">
+<h2>🌸 A little about you</h2>
+<div class="note">“Your smile has a suspicious ability to make my mood better.”</div>
+<div class="note">“Your teasing is annoying… but somehow I still want more of it. 😂”</div>
+<div class="note">“The small things you say somehow stay in my head.”</div>
+<div class="note">“I came here to impress you… and accidentally got more impressed by you.”</div>
+</section>
+
+<section class="card">
+<h2>📸 A little memory</h2>
+<img src="tanisha-photo.jpeg" alt="Tanisha">
+<p class="center tiny">This one had to be here. ❤️</p>
+</section>
+
+<section class="card">
+<h2>💌 The truth is…</h2>
+<p>I don't need some huge dramatic reason to like you. I genuinely like talking to you, annoying you, laughing with you and having you around.</p>
+<p>Maybe I don't know exactly where this goes yet… but I know I really like what we have right now.</p>
+</section>
+
+<section class="card center">
+<h2>🎧 One song for you</h2>
+<p>A little song for this little challenge. ❤️</p>
+<audio id="music" controls preload="auto" playsinline style="width:100%;margin:12px 0">
+  <source src="song.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+<button onclick="playSong()" id="playBtn">▶ Press Play</button>
+<p class="tiny">If the browser blocks autoplay, tap the player once and press play.</p>
+</section>
+
+<section class="card center">
+<h2>❤️ FINAL ROUND</h2>
+<p>So, madam… did I pass the challenge?</p>
+<button onclick="result('I KNEW IT. 😭❤️')">YES, YOU DID</button>
+<button class="alt" onclick="result('Re-attempt accepted… but I’m not giving up. 😌')">TRY AGAIN</button>
+<button onclick="result('100%? Okay, now you’re making me blush. ❤️')">YOU WIN</button>
+<div id="result"></div>
+</section>
+
+<section class="card center">
+<p><b>P.S.</b> If you reached the end, I have one last confession…</p>
+<h2>❤️ I really, really like you.</h2>
+<p class="tiny">— Pushkar</p>
+</section>
+</div>
+
+<script>
+function playSong(){
+  const a=document.getElementById('music');
+  a.load();
+  a.play().catch(()=>{ a.controls=true; });
+}
+function result(t){document.getElementById('result').textContent=t}
+</script>
+</body>
+</html>
